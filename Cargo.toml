@@ -1,0 +1,10 @@
+[package]
+name = "mod-bedrock-miner"
+version = "1.1.0"
+edition = "2024"
+
+[dependencies]
+horizon-mod-api = { path = ".horizon/sdk/api/crates/horizon-mod-api" }
+
+[package.metadata.horizon]
+sdk = "ee172b7b26ebc080a62d0914363e5e3c4de68c84"

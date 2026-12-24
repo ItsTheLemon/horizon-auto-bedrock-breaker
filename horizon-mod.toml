@@ -1,0 +1,109 @@
+id = "bedrock_miner"
+name = "Auto Bedrock Breaker"
+version = "1.1.0-h1"
+authors = ["LXYan2333 (original)", "ItsTheLemon (original)", "ItsTheLemon (Horizon port)"]
+license = "GPL-3.0"
+api = "0.2"
+side = "client"
+namespaces = ["bedrock_miner_malilib"]
+capabilities = ["registries"]
+description = "Breaks bedrock with pistons and redstone torches, one block at a time or a whole area. Unofficial Horizon port of Auto Bedrock Breaker by LXYan2333 and ItsTheLemon, https://github.com/ItsTheLemon/Auto-Bedrock-Breaker."
+credits = "Original mod: Auto Bedrock Breaker by LXYan2333 and ItsTheLemon, https://github.com/ItsTheLemon/Auto-Bedrock-Breaker"
+homepage = "https://github.com/ItsTheLemon/horizon-auto-bedrock-breaker"
+
+[native]
+game = "26.4.1"
+horizon = "ee172b7b26ebc080a62d0914363e5e3c4de68c84"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"
+
+[[native.module]]
+id = "bedrock_miner"
+file = "crates/horizon-client/src/game/network/remote/mod.rs"
+name = "bedrock_miner_native"
+source = "src/native/bm.rs"
+
+[[native.mixin]]
+id = "tick_post"
+target = "horizon_client::game::native_hooks::client_tick_post::Game<'_>::native_client_tick_post"
+kind = "HEAD"
+helper = "src/mixin/tick_post.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+]
+
+[[native.mixin]]
+id = "start_break"
+target = "horizon_client::game::remote::mining::Game<'_>::remote_mining_body"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixin/start_break.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "start", ty = "bool", value = "start" },
+]
+
+[[native.mixin]]
+id = "send_packet"
+target = "horizon_client::game::remote::wire::Game<'_>::send_play_body"
+kind = "MODIFY_ARG"
+selector = "r.session.send"
+require = 1
+ordinal = 0
+argument = 0
+helper = "src/mixin/send_packet.rs"
+bindings = [
+    { name = "value", ty = "horizon_protocol::packets::play::Serverbound", value = "$value" },
+]
+
+[[native.mixin]]
+id = "open_config_screen"
+target = "horizon_client::game::native_hooks::Game<'_>::native_settings_refresh"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixin/open_config_screen.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "i", ty = "usize", value = "i" },
+]
+
+[[native.mixin]]
+id = "close_config_screen"
+target = "horizon_client::game::native_hooks::Game<'_>::close_mod_screen"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixin/close_config_screen.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "&mut *self" }]
+
+[[native.mixin]]
+id = "overlay_key"
+target = "horizon_client::game::overlay::Game<'_>::overlay_key"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixin/overlay_key.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "key", ty = "KeyCode", value = "key" },
+]
+
+[[native.mixin]]
+id = "instant_break"
+target = "horizon_client::game::lan_actions::packets::Game<'_>::lan_guest_packet"
+kind = "HEAD"
+helper = "src/mixin/instant_break.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "conn", ty = "u32", value = "conn" },
+]
+
+[[native.mixin]]
+id = "resume_inbox"
+target = "horizon_client::game::lan::raw_inbox::Game<'_>::drain_raw_turns"
+kind = "MODIFY_EXPRESSION_VALUE"
+selector = "host.hub.packets_paused()"
+require = 1
+ordinal = 0
+helper = "src/mixin/resume_inbox.rs"
+bindings = [
+    { name = "value", ty = "bool", value = "$value" },
+    { name = "host", ty = "&LanHost", value = "&host" },
+]
