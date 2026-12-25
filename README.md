@@ -14,6 +14,7 @@ A port of the Fabric mod [Auto Bedrock Breaker](https://github.com/ItsTheLemon/A
 
 | Minecraft | Made for | Release | File |
 | --- | --- | --- | --- |
+| **26.4.1** | Horizon Nightly 2026-12-25 (`0342a42`) | [1.1.0-h2](https://github.com/ItsTheLemon/horizon-auto-bedrock-breaker/releases/tag/v1.1.0-h2) | [bedrock_miner-1.1.0-h2.hmod](https://github.com/ItsTheLemon/horizon-auto-bedrock-breaker/releases/download/v1.1.0-h2/bedrock_miner-1.1.0-h2.hmod) |
 | **26.4.1** | Horizon Nightly 2026-12-24 (`ee172b7`) | [1.1.0-h1](https://github.com/ItsTheLemon/horizon-auto-bedrock-breaker/releases/tag/v1.1.0-h1) | [bedrock_miner-1.1.0-h1.hmod](https://github.com/ItsTheLemon/horizon-auto-bedrock-breaker/releases/download/v1.1.0-h1/bedrock_miner-1.1.0-h1.hmod) |
 | **26.3** | Horizon Nightly 2026-12-20 (`c666da0`) | [1.1.0-26.3-h1](https://github.com/ItsTheLemon/horizon-auto-bedrock-breaker/releases/tag/v1.1.0-26.3-h1) | [bedrock_miner-1.1.0-26.3-h1.hmod](https://github.com/ItsTheLemon/horizon-auto-bedrock-breaker/releases/download/v1.1.0-26.3-h1/bedrock_miner-1.1.0-26.3-h1.hmod) |
 

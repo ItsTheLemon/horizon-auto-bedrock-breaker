@@ -1,6 +1,6 @@
 id = "bedrock_miner"
 name = "Auto Bedrock Breaker"
-version = "1.1.0-h1"
+version = "1.1.0-h2"
 authors = ["LXYan2333 (original)", "ItsTheLemon (original)", "ItsTheLemon (Horizon port)"]
 license = "GPL-3.0"
 api = "0.2"
@@ -13,7 +13,7 @@ homepage = "https://github.com/ItsTheLemon/horizon-auto-bedrock-breaker"
 
 [native]
 game = "26.4.1"
-horizon = "ee172b7b26ebc080a62d0914363e5e3c4de68c84"
+horizon = "0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
 mixins = "4b21053b491513f3991272cca1898e39889de06c"
 
 [[native.module]]
