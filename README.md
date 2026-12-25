@@ -8,7 +8,7 @@ A port of the Fabric mod [Auto Bedrock Breaker](https://github.com/ItsTheLemon/A
 
 **This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed under [Differences from the Fabric mod](#differences-from-the-fabric-mod).
 
-![The piston and torch at work](screenshots/work.jpg)
+![One click on a bedrock block and the mod breaks it](screenshots/break.gif)
 
 ## Download
 
@@ -53,8 +53,8 @@ You hit a bedrock block once. The mod places a torch and a piston, breaks them a
 
 Taken in game with this port, on Minecraft 26.4.1.
 
-![Bedrock broken](screenshots/work2.jpg)
-*Bedrock broken*
+![Bedrock gone](screenshots/done.jpg)
+*Bedrock gone*
 
 ![Area mode after a row of three blocks](screenshots/area2.jpg)
 *Area mode after a row of three blocks*
